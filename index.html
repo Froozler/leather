@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONTIEL — Asunción | Sunlit Concept &amp; Flagship Studio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          letterSpacing: {
+            atelier: '0.24em',
+            whisper: '0.15em'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SUNLIT ATMOSPHERE PALETTES (LIVE SWITCHABLE VIA FOUNDER STUDIO BAR)
+       ========================================================================== */
+    :root,
+    [data-palette="morning-linen"] {
+      --bg-primary: #FAF7F2;
+      --bg-secondary: #F3ECE1;
+      --bg-elevated: #FDFBF8;
+      --border-warm: #E6DDD0;
+      --ink-primary: #241F1C;
+      --ink-muted: #7A6F65;
+      --accent-primary: #9E5A34;
+      --accent-secondary: #C07A56;
+      --accent-brass: #B6965E;
+      --sun-beam: rgba(255, 248, 235, 0.88);
+      --sun-warmth: rgba(226, 185, 142, 0.24);
+      --shadow-architectural: rgba(122, 92, 65, 0.10);
+    }
+
+    [data-palette="sunlit-terracotta"] {
+      --bg-primary: #FCF6F0;
+      --bg-secondary: #F4E6D8;
+      --bg-elevated: #FFFDF9;
+      --border-warm: #E5D2C0;
+      --ink-primary: #291E1A;
+      --ink-muted: #826A5C;
+      --accent-primary: #B05A37;
+      --accent-secondary: #CE835B;
+      --accent-brass: #C19A58;
+      --sun-beam: rgba(255, 241, 222, 0.90);
+      --sun-warmth: rgba(214, 140, 98, 0.26);
+      --shadow-architectural: rgba(148, 84, 52, 0.12);
+    }
+
+    [data-palette="soft-travertine"] {
+      --bg-primary: #F7F6F2;
+      --bg-secondary: #ECE9E1;
+      --bg-elevated: #FCFBF9;
+      --border-warm: #DDD8CE;
+      --ink-primary: #1F1D1B;
+      --ink-muted: #726D66;
+      --accent-primary: #7E583E;
+      --accent-secondary: #A8866B;
+      --accent-brass: #AD9466;
+      --sun-beam: rgba(255, 253, 247, 0.90);
+      --sun-warmth: rgba(188, 173, 150, 0.24);
+      --shadow-architectural: rgba(88, 79, 68, 0.10);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.55s ease, color 0.45s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Theme helper classes */
+    .surface-primary { background-color: var(--bg-primary); transition: background-color 0.55s ease; }
+    .surface-secondary { background-color: var(--bg-secondary); transition: background-color 0.55s ease; }
+    .surface-elevated { background-color: var(--bg-elevated); transition: background-color 0.55s ease; }
+    .border-warm { border-color: var(--border-warm); transition: border-color 0.45s ease; }
+    .ink-primary { color: var(--ink-primary); }
+    .ink-muted { color: var(--ink-muted); }
+    .accent-cognac { color: var(--accent-primary); }
+    .bg-ink { background-color: var(--ink-primary); color: var(--bg-elevated); }
+    .bg-ink:hover { background-color: var(--accent-primary); }
+
+    /* ==========================================================================
+       SUNLIT EDITORIAL MOOD FRAMES & DAPPLED MORNING LIGHT
+       ========================================================================== */
+    .mood-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-warm);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease, border-color 0.4s ease;
+    }
+
+    .mood-frame.drag-over {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--sun-warmth);
+      transform: scale(1.008);
+    }
+
+    /* Fine cotton rag / woven linen grain overlay via inline SVG data URI */
+    .linen-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    /* Subtle breathing morning window light */
+    @keyframes dappledBreeze {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg) scale(1); opacity: 0.85; }
+      50% { transform: translate3d(2.5%, -1.5%, 0) rotate(-12.5deg) scale(1.04); opacity: 1; }
+    }
+
+    .sunlight-wash {
+      animation: dappledBreeze 13s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Tactile Leather Swatch Card Sheen */
+    .leather-chip-surface {
+      position: relative;
+      transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease;
+      box-shadow:
+        0 18px 38px -14px rgba(36, 31, 28, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.26);
+    }
+
+    .leather-chip-surface::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    /* Live Editable Copy Highlight when "Edit Words" is active */
+    body.edit-copy-active [data-copy-key] {
+      outline: none;
+      border-bottom: 1px dashed var(--accent-brass);
+      cursor: text;
+      transition: background-color 0.2s ease;
+    }
+    body.edit-copy-active [data-copy-key]:focus {
+      background-color: rgba(182, 150, 94, 0.10);
+      border-bottom: 1px solid var(--accent-primary);
+    }
+
+    /* Pure Preview Mode hides all studio controls & upload hints */
+    body.pure-preview .studio-hint {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .fade-view {
+      animation: sereneEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes sereneEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body data-palette="morning-linen" class="min-h-screen flex flex-col selection:bg-[#9E5A34]/20">
+
+  <!-- HIDDEN GLOBAL FILE INPUTS FOR SINGLE & MULTI FRAME PHOTO UPLOADS -->
+  <input id="single-frame-file-input" type="file" accept="image/*" class="hidden" onchange="handleSingleFileSelected(event)" />
+  <input id="multi-moodboard-file-input" type="file" accept="image/*" multiple class="hidden" onchange="handleMultiMoodboardFiles(event)" />
+
+  <!-- SUBTLE TOP BAR -->
+  <div class="surface-secondary border-b border-warm text-[10px] tracking-atelier uppercase py-2.5 px-4 text-center ink-muted font-normal">
+    <span>Asunción · Handcrafted Leather Goods · Complimentary Express Shipping Above $500</span>
+  </div>
+
+  <!-- AIRY STICKY HEADER -->
+  <header class="sticky top-0 z-30 surface-primary/90 backdrop-blur-md border-b border-warm">
+    <div class="max-w-[1460px] mx-auto px-4 sm:px-8 lg:px-14 h-20 flex items-center justify-between">
+
+      <!-- Left Navigation -->
+      <div class="flex items-center gap-6 lg:gap-9 flex-1">
+        <button onclick="toggleMobileMenu(true)" aria-label="Open navigation" class="md:hidden p-2 -ml-2 ink-primary rounded">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h11"/>
+          </svg>
+        </button>
+
+        <nav class="hidden md:flex items-center gap-8 text-[11px] tracking-whisper uppercase font-normal ink-muted">
+          <button onclick="navigate('collection')" data-nav="collection" class="nav-link hover:text-[var(--ink-primary)] transition-colors py-1">Collection</button>
+          <button onclick="navigate('story')" data-nav="story" class="nav-link hover:text-[var(--ink-primary)] transition-colors py-1">Our Story</button>
+          <button onclick="navigate('moodboard')" data-nav="moodboard" class="nav-link hover:text-[var(--ink-primary)] transition-colors py-1 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-brass)"></span>
+            <span>Moodboard</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Center Dynamic Brand Mark -->
+      <div class="flex-shrink-0 text-center">
+        <button onclick="navigate('home')" class="focus:outline-none group">
+          <span class="brand-wordmark-live block font-serif text-2xl sm:text-[29px] tracking-[0.26em] font-light ink-primary leading-none uppercase">MONTIEL</span>
+          <span class="block text-[9px] tracking-[0.36em] uppercase ink-muted mt-1.5">Asunción</span>
+        </button>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center justify-end gap-5 sm:gap-7 flex-1">
+        <button onclick="navigate('home')" data-nav="home" class="nav-link hidden sm:inline-block text-[11px] tracking-whisper uppercase ink-muted hover:text-[var(--ink-primary)] transition-colors py-1">
+          Vision
+        </button>
+        <button onclick="toggleBag(true)" class="p-2 -mr-2 text-[11px] tracking-whisper uppercase ink-primary hover:opacity-75 transition-opacity flex items-center gap-1.5 rounded">
+          <span>Bag (<span id="header-bag-count">0</span>)</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN VIEW CONTAINER -->
+  <main id="app-root" class="flex-grow pb-28"></main>
+
+  <!-- MINIMALIST SUNLIT FOOTER -->
+  <footer class="surface-secondary border-t border-warm pb-28">
+    <div class="max-w-[1460px] mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-warm">
+
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-3">
+          <span class="brand-wordmark-live block font-serif text-2xl tracking-[0.25em] font-light ink-primary uppercase">MONTIEL</span>
+          <span class="block text-[9px] tracking-[0.34em] uppercase ink-muted">Asunción</span>
+          <p class="text-xs ink-muted pt-2 max-w-xs leading-relaxed font-light" data-copy-key="footer_blurb">
+            Warm light, supple full-grain leather, and calm everyday form handcrafted in Asunción.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div class="md:col-span-2 space-y-2.5 text-xs font-light">
+          <p class="text-[10px] tracking-atelier uppercase ink-muted mb-3">Explore</p>
+          <button onclick="navigate('collection')" class="block ink-primary hover:opacity-70 transition-opacity">Collection</button>
+          <button onclick="navigate('story')" class="block ink-primary hover:opacity-70 transition-opacity">Our Story &amp; Craft</button>
+          <button onclick="navigate('moodboard')" class="block ink-primary hover:opacity-70 transition-opacity">Creative Moodboard</button>
+        </div>
+
+        <div class="md:col-span-2 space-y-2.5 text-xs font-light">
+          <p class="text-[10px] tracking-atelier uppercase ink-muted mb-3">Client Care</p>
+          <button onclick="navigate('story', 'care-section')" class="block ink-primary hover:opacity-70 transition-opacity">DHL Express Shipping</button>
+          <button onclick="navigate('story', 'care-section')" class="block ink-primary hover:opacity-70 transition-opacity">Leather Nourishment</button>
+          <button onclick="navigate('story', 'care-section')" class="block ink-primary hover:opacity-70 transition-opacity">Returns &amp; Dust Bags</button>
+        </div>
+
+        <!-- Private List -->
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-[10px] tracking-atelier uppercase ink-muted">Join the Private List</p>
+          <p class="text-xs ink-muted font-light leading-relaxed">Quiet notes on inaugural small releases from Asunción.</p>
+          <form onsubmit="handlePrivateListSubmit(event)" class="flex items-center border-b border-warm pb-2 pt-1">
+            <input
+              id="private-list-email"
+              type="email"
+              required
+              placeholder="Your email address"
+              class="bg-transparent text-xs w-full ink-primary placeholder:text-[var(--ink-muted)]/60 focus:outline-none font-light"
+            />
+            <button type="submit" class="text-[10px] tracking-atelier uppercase ink-primary hover:opacity-70 pl-3">Join</button>
+          </form>
+          <p id="private-list-feedback" class="hidden text-[11px] accent-cognac font-light pt-0.5"></p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] ink-muted font-light">
+        <span><span class="brand-wordmark-live uppercase">MONTIEL</span> — Asunción</span>
+        <span>Complimentary DHL Express Shipping Above $500 USD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MOBILE NAVIGATION DRAWER
+       ========================================================================== -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-[#241F1C]/35 backdrop-blur-xs"></div>
+    <aside class="relative w-[82vw] max-w-xs h-full surface-elevated p-7 flex flex-col justify-between border-r border-warm">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-warm">
+          <span class="brand-wordmark-live font-serif text-xl tracking-[0.24em] uppercase">MONTIEL</span>
+          <button onclick="toggleMobileMenu(false)" class="text-[10px] uppercase tracking-whisper ink-muted p-1">Close</button>
+        </div>
+        <nav class="py-8 space-y-5">
+          <button onclick="toggleMobileMenu(false); navigate('home')" class="block font-serif text-2xl font-light ink-primary">The Vision</button>
+          <button onclick="toggleMobileMenu(false); navigate('collection')" class="block font-serif text-2xl font-light ink-primary">Collection</button>
+          <button onclick="toggleMobileMenu(false); navigate('story')" class="block font-serif text-2xl font-light ink-primary">Our Story &amp; Craft</button>
+          <button onclick="toggleMobileMenu(false); navigate('moodboard')" class="block font-serif text-2xl font-light ink-primary">Creative Moodboard</button>
+        </nav>
+      </div>
+      <div class="border-t border-warm pt-5 text-[11px] ink-muted font-light">
+        Asunción · Handcrafted Leather Goods
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==========================================================================
+       SERENE PIECE DETAIL DRAWER / MODAL
+       ========================================================================== -->
+  <div id="piece-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closePieceDrawer()" class="absolute inset-0 bg-[#241F1C]/35 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-xl surface-elevated border-l border-warm overflow-y-auto shadow-2xl">
+      <div id="piece-drawer-body" class="p-6 sm:p-10"></div>
+    </aside>
+  </div>
+
+  <!-- ==========================================================================
+       SLIDE-OVER SHOPPING BAG DRAWER
+       ========================================================================== -->
+  <div id="bag-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleBag(false)" class="absolute inset-0 bg-[#241F1C]/35 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md surface-elevated border-l border-warm flex flex-col justify-between shadow-2xl">
+
+      <!-- Header & Dynamic $500 Express Shipping Bar -->
+      <div class="p-6 sm:p-7 border-b border-warm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-2xl font-light ink-primary">Your Bag</h3>
+          <button onclick="toggleBag(false)" class="text-[10px] uppercase tracking-atelier ink-muted hover:text-[var(--ink-primary)] p-1">Close</button>
+        </div>
+
+        <div class="surface-secondary p-3.5 rounded-md space-y-2 border border-warm">
+          <p id="bag-shipping-label" class="text-[11px] ink-primary font-light"></p>
+          <div class="w-full h-[2px] bg-[var(--border-warm)] rounded-full overflow-hidden">
+            <div id="bag-shipping-progress" class="h-full transition-all duration-500" style="background-color: var(--accent-primary); width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bag Items or Checkout Preview -->
+      <div id="bag-items-container" class="flex-1 overflow-y-auto p-6 sm:p-7 space-y-6"></div>
+
+      <!-- Bag Summary -->
+      <div id="bag-footer-summary" class="p-6 sm:p-7 surface-secondary border-t border-warm space-y-4">
+        <p class="text-[11px] ink-muted font-light">
+          Presented in an unbleached Asunción cotton dust bag.
+        </p>
+        <div class="space-y-1.5 text-xs pt-3 border-t border-warm font-light">
+          <div class="flex justify-between ink-muted">
+            <span>Subtotal</span>
+            <span id="bag-subtotal" class="ink-primary">$0 USD</span>
+          </div>
+          <div class="flex justify-between ink-muted">
+            <span>DHL Express</span>
+            <span id="bag-shipping-cost" class="ink-primary">$0 USD</span>
+          </div>
+          <div class="flex justify-between text-sm font-normal ink-primary pt-2 border-t border-warm">
+            <span>Total</span>
+            <span id="bag-total">$0 USD</span>
+          </div>
+        </div>
+        <button id="bag-checkout-btn" onclick="openCheckoutPreview()" class="w-full bg-ink text-[10px] tracking-atelier uppercase py-3.5 rounded-md transition-colors disabled:opacity-35 disabled:pointer-events-none">
+          Proceed to Checkout Preview
+        </button>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ==========================================================================
+       INTERACTIVE "FOUNDER STUDIO" BAR (BOTTOM FLOATING CREATIVE TOOLBAR)
+       ========================================================================== -->
+  <div id="founder-studio-wrapper" class="fixed bottom-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none flex justify-center">
+
+    <!-- Expanded Studio Bar -->
+    <div id="studio-bar-expanded" class="pointer-events-auto max-w-5xl w-full surface-elevated/95 backdrop-blur-md border border-warm rounded-2xl shadow-[0_18px_50px_rgba(36,31,28,0.13)] px-4 py-3 sm:px-5 sm:py-3.5 transition-all duration-300">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+
+        <!-- 1. Brand Name Explorer -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span class="text-[9px] tracking-atelier uppercase ink-muted mr-1">✦ Brand</span>
+          <button onclick="setBrandName('MONTIEL')" data-brand-pill="MONTIEL" class="brand-pill text-[10px] tracking-whisper uppercase px-2.5 py-1 rounded-full border border-warm transition-colors">Montiel</button>
+          <button onclick="setBrandName('KUARAHY')" data-brand-pill="KUARAHY" class="brand-pill text-[10px] tracking-whisper uppercase px-2.5 py-1 rounded-full border border-warm transition-colors">Kuarahy</button>
+          <button onclick="setBrandName('VELAIA')" data-brand-pill="VELAIA" class="brand-pill text-[10px] tracking-whisper uppercase px-2.5 py-1 rounded-full border border-warm transition-colors">Velaia</button>
+          <button onclick="setBrandName('CASA YVY')" data-brand-pill="CASA YVY" class="brand-pill text-[10px] tracking-whisper uppercase px-2.5 py-1 rounded-full border border-warm transition-colors">Casa Yvy</button>
+          <input
+            id="studio-custom-brand"
+            type="text"
+            maxlength="24"
+            placeholder="Custom name..."
+            oninput="handleCustomBrandTyping(this.value)"
+            class="w-28 sm:w-32 surface-secondary border border-warm rounded-full px-3 py-1 text-[11px] ink-primary placeholder:text-[var(--ink-muted)]/60 focus:outline-none focus:border-[var(--accent-primary)]"
+          />
+        </div>
+
+        <!-- Divider -->
+        <div class="hidden lg:block w-px h-5 bg-[var(--border-warm)]"></div>
+
+        <!-- 2. Atmosphere / Palette Switcher -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[9px] tracking-atelier uppercase ink-muted">Light</span>
+          <button onclick="setPalette('morning-linen')" data-palette-btn="morning-linen" class="palette-pill flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full border border-warm transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#E8D5BC] border border-[#9E5A34]/40"></span>
+            <span>Morning Linen</span>
+          </button>
+          <button onclick="setPalette('sunlit-terracotta')" data-palette-btn="sunlit-terracotta" class="palette-pill flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full border border-warm transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#CE835B] border border-[#8E472A]/40"></span>
+            <span>Terracotta</span>
+          </button>
+          <button onclick="setPalette('soft-travertine')" data-palette-btn="soft-travertine" class="palette-pill flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full border border-warm transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#DDD8CE] border border-[#6E665C]/40"></span>
+            <span>Travertine</span>
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="hidden lg:block w-px h-5 bg-[var(--border-warm)]"></div>
+
+        <!-- 3. Edit Words Live & Pure Preview Toggle -->
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <button
+            id="edit-copy-btn"
+            onclick="toggleEditCopyMode()"
+            class="text-[10px] tracking-whisper uppercase px-3 py-1.5 rounded-full border border-warm ink-primary hover:border-[var(--accent-primary)] transition-colors"
+          >
+            Edit Copy: Off
+          </button>
+
+          <button
+            onclick="setPurePreview(true)"
+            class="text-[10px] tracking-whisper uppercase px-3.5 py-1.5 rounded-full bg-ink transition-colors"
+          >
+            Preview Live Site
+          </button>
+
+          <button
+            onclick="collapseStudioBar(true)"
+            title="Minimize toolbar"
+            aria-label="Minimize studio bar"
+            class="p-1.5 ink-muted hover:text-[var(--ink-primary)] rounded-full"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Collapsed Minimal Pill (Either Studio Mode Pill OR Exit Live Preview Pill) -->
+    <button
+      id="studio-bar-collapsed"
+      onclick="restoreStudioBar()"
+      class="hidden pointer-events-auto surface-elevated/95 backdrop-blur-md border border-warm shadow-lg rounded-full px-4 py-2 text-[10px] tracking-atelier uppercase ink-primary hover:border-[var(--accent-primary)] transition-all flex items-center gap-2"
+    >
+      <span style="color: var(--accent-brass)">✦</span>
+      <span id="collapsed-pill-label">Studio Mode</span>
+    </button>
+
+  </div>
+
+  <!-- GENTLE TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
+    <div class="surface-elevated border border-warm shadow-lg px-5 py-2.5 rounded-full text-xs ink-primary font-light flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary)"></span>
+      <span id="toast-message">Updated</span>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       APPLICATION DATA, SUNLIT MOOD COMPOSER & INTERACTIVE LOGIC
+       ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       1. TACTILE LEATHER SWATCHES
+       -------------------------------------------------------------------------- */
+    const LEATHERS = {
+      'Honeyed Cognac': {
+        hex: '#9E5A34',
+        wash: '#EAD5C0',
+        note: 'Warm amber full-grain hide that deepens to a rich honey patina.'
+      },
+      'Sunlit Sand': {
+        hex: '#D4BEA3',
+        wash: '#F3EAE0',
+        note: 'Luminous pale dune leather with natural warm undertones.'
+      },
+      'Warm Terracotta': {
+        hex: '#B86B48',
+        wash: '#EED8CB',
+        note: 'Sun-baked clay tone inspired by late afternoon light in Asunción.'
+      },
+      'Deep Espresso': {
+        hex: '#2B221E',
+        wash: '#DFD8D2',
+        note: 'Rich dark roasted cacao hide paired with soft brushed brass.'
+      },
+      'Soft Chalk': {
+        hex: '#EFECE6',
+        wash: '#F5F3EE',
+        note: 'Serene warm alabaster full-grain hide with tonal painted edges.'
+      }
+    };
+
+    /* --------------------------------------------------------------------------
+       2. CORE SILHOUETTES (HOME — 3 ARCHETYPES)
+       -------------------------------------------------------------------------- */
+    const ARCHETYPES = [
+      {
+        id: 'arch-tote',
+        frameKey: 'home_arch_tote',
+        capsuleTarget: 'asuncion-tote',
+        index: '01',
+        titleKey: 'arch_1_title',
+        titleDefault: 'The Everyday Tote',
+        subKey: 'arch_1_sub',
+        subDefault: 'Structured daily companion · 12 to 14 in',
+        priceLabel: '$920',
+        scaleTag: '12–14 in Width',
+        frameCaption: 'Silhouette 01 · Everyday Tote, 12–14 in',
+        composition: 'slats',
+        swatches: ['Honeyed Cognac', 'Sunlit Sand', 'Deep Espresso', 'Soft Chalk']
+      },
+      {
+        id: 'arch-crossbody',
+        frameKey: 'home_arch_crossbody',
+        capsuleTarget: 'classic-crossbody',
+        index: '02',
+        titleKey: 'arch_2_title',
+        titleDefault: 'The Classic Crossbody',
+        subKey: 'arch_2_sub',
+        subDefault: 'Clean sculptural curve · Adjustable strap',
+        priceLabel: '$740',
+        scaleTag: '8.8 in Width',
+        frameCaption: 'Silhouette 02 · Sculptural Crossbody',
+        composition: 'arch',
+        swatches: ['Warm Terracotta', 'Honeyed Cognac', 'Deep Espresso', 'Soft Chalk']
+      },
+      {
+        id: 'arch-midi',
+        frameKey: 'home_arch_midi',
+        capsuleTarget: 'slim-leather-folio',
+        index: '03',
+        titleKey: 'arch_3_title',
+        titleDefault: 'Midi Shoulder & Small Goods',
+        subKey: 'arch_3_sub',
+        subDefault: 'Soft day-to-evening silhouettes & folios',
+        priceLabel: '$380 – $880',
+        scaleTag: 'Day to Evening',
+        frameCaption: 'Silhouette 03 · Companion Forms',
+        composition: 'horizon',
+        swatches: ['Sunlit Sand', 'Honeyed Cognac', 'Warm Terracotta', 'Deep Espresso']
+      }
+    ];
+
+    /* --------------------------------------------------------------------------
+       3. FOCUSED 5-PIECE CAPSULE (COLLECTION VIEW)
+       -------------------------------------------------------------------------- */
+    const CAPSULE = [
+      {
+        id: 'asuncion-tote',
+        frameKey: 'capsule_asuncion_tote',
+        name: 'The Asunción Everyday Tote',
+        category: 'Everyday Totes',
+        widthLabel: '13.5" Width',
+        price: 920,
+        composition: 'slats',
+        frameCaption: 'Piece 01 · 13.5 in Structured Everyday Tote',
+        swatches: ['Honeyed Cognac', 'Sunlit Sand', 'Deep Espresso', 'Soft Chalk'],
+        proportion: '13.5 in W × 10.5 in H × 5.2 in D — Generously proportioned for a 13" laptop, notebook, and unhurried daily carry.',
+        craftNote: 'Hand-assembled in Asunción from supple full-grain leather with two-needle saddle stitching, hand-painted edges, and solid brushed brass.'
+      },
+      {
+        id: 'midi-structured-tote',
+        frameKey: 'capsule_midi_tote',
+        name: 'The Midi Structured Tote',
+        category: 'Everyday Totes',
+        widthLabel: '12.5" Width',
+        price: 880,
+        composition: 'courtyard',
+        frameCaption: 'Piece 02 · 12.5 in Midi Everyday Tote',
+        swatches: ['Sunlit Sand', 'Honeyed Cognac', 'Warm Terracotta', 'Soft Chalk'],
+        proportion: '12.5 in W × 9.6 in H × 4.8 in D — Balanced everyday tote silhouette with top handles and detachable shoulder strap.',
+        craftNote: 'Cut from selected full-grain hides with burnished edges, unbleached cotton lining, and quiet interior slip pockets.'
+      },
+      {
+        id: 'classic-crossbody',
+        frameKey: 'capsule_classic_crossbody',
+        name: 'The Classic Crossbody',
+        category: 'Crossbody',
+        widthLabel: '8.8" Width',
+        price: 740,
+        composition: 'arch',
+        frameCaption: 'Piece 03 · 8.8 in Classic Crossbody',
+        swatches: ['Warm Terracotta', 'Honeyed Cognac', 'Deep Espresso', 'Soft Chalk'],
+        proportion: '8.8 in W × 6.3 in H × 2.9 in D — Adjustable collarbone-to-hip leather strap with subtle brass pin buckle.',
+        craftNote: 'Sculptural gusseted construction finished by hand with traditional saddle stitching and multi-coat edge paint.'
+      },
+      {
+        id: 'soft-saddle-crossbody',
+        frameKey: 'capsule_saddle_crossbody',
+        name: 'The Soft Saddle Crossbody',
+        category: 'Crossbody',
+        widthLabel: '9.2" Width',
+        price: 780,
+        composition: 'brass',
+        frameCaption: 'Piece 04 · 9.2 in Soft Saddle Crossbody',
+        swatches: ['Honeyed Cognac', 'Warm Terracotta', 'Sunlit Sand', 'Deep Espresso'],
+        proportion: '9.2 in W × 6.8 in H × 3.1 in D — Gently curved flap silhouette that molds gracefully with wear.',
+        craftNote: 'Supple full-grain leather chosen for natural grain character, hand-finished in Asunción with warm brushed brass.'
+      },
+      {
+        id: 'slim-leather-folio',
+        frameKey: 'capsule_slim_folio',
+        name: 'The Slim Leather Folio',
+        category: 'Small Goods',
+        widthLabel: '10.0" Width',
+        price: 380,
+        composition: 'horizon',
+        frameCaption: 'Piece 05 · 10.0 in Companion Leather Folio',
+        swatches: ['Soft Chalk', 'Honeyed Cognac', 'Sunlit Sand', 'Deep Espresso'],
+        proportion: '10.0 in W × 7.0 in H — Slips cleanly inside the 12.5" and 13.5" Everyday Totes or carries solo from afternoon to dinner.',
+        craftNote: 'Single-piece folded full-grain hide with hand-stitched side seams and discreet solid brass zip pull.'
+      }
+    ];
+
+    /* --------------------------------------------------------------------------
+       4. INTERACTIVE MOODBOARD TILES (6 ASYMMETRIC FRAMES)
+       -------------------------------------------------------------------------- */
+    const MOODBOARD_SLOTS = [
+      {
+        frameKey: 'mood_01',
+        index: '01',
+        captionKey: 'mood_cap_1',
+        defaultCaption: 'Hero Silhouette & Sunlight Attitude',
+        sub: 'Drop campaign inspiration or bag sketch',
+        aspect: 'aspect-[4/5]',
+        colSpan: 'md:col-span-5',
+        composition: 'slats',
+        swatchTone: 'Honeyed Cognac'
+      },
+      {
+        frameKey: 'mood_02',
+        index: '02',
+        captionKey: 'mood_cap_2',
+        defaultCaption: 'Asunción Morning Light & Architecture',
+        sub: 'Courtyard shadows, limewashed walls, warm air',
+        aspect: 'aspect-[16/11]',
+        colSpan: 'md:col-span-7',
+        composition: 'arch',
+        swatchTone: 'Sunlit Sand'
+      },
+      {
+        frameKey: 'mood_03',
+        index: '03',
+        captionKey: 'mood_cap_3',
+        defaultCaption: 'Full-Grain Hide & Saddle Stitch',
+        sub: 'Tactile leather grain & painted edges',
+        aspect: 'aspect-square',
+        colSpan: 'md:col-span-4',
+        composition: 'courtyard',
+        swatchTone: 'Warm Terracotta'
+      },
+      {
+        frameKey: 'mood_04',
+        index: '04',
+        captionKey: 'mood_cap_4',
+        defaultCaption: 'Warm Unlacquered Brass',
+        sub: 'Clasps, strap pins & quiet hardware',
+        aspect: 'aspect-square',
+        colSpan: 'md:col-span-4',
+        composition: 'brass',
+        swatchTone: 'Soft Chalk'
+      },
+      {
+        frameKey: 'mood_05',
+        index: '05',
+        captionKey: 'mood_cap_5',
+        defaultCaption: 'Everyday Tote Scale (12–14 in)',
+        sub: 'Proportion carried against linen & tailoring',
+        aspect: 'aspect-square',
+        colSpan: 'md:col-span-4',
+        composition: 'horizon',
+        swatchTone: 'Deep Espresso'
+      },
+      {
+        frameKey: 'mood_06',
+        index: '06',
+        captionKey: 'mood_cap_6',
+        defaultCaption: 'Seasonal Wardrobe & Editorial World',
+        sub: 'Textures, places & sunlit mood',
+        aspect: 'aspect-[21/9]',
+        colSpan: 'md:col-span-12',
+        composition: 'slats',
+        swatchTone: 'Sunlit Sand'
+      }
+    ];
+
+    /* --------------------------------------------------------------------------
+       5. CENTRAL STUDIO & STOREFRONT STATE
+       -------------------------------------------------------------------------- */
+    const state = {
+      route: 'home',
+      brandName: 'MONTIEL',
+      palette: 'morning-linen',
+      editCopyMode: false,
+      purePreview: false,
+      studioCollapsed: false,
+      collectionFilter: 'All',
+      pendingUploadFrameKey: null,
+      uploadedImages: {},
+      customCopy: {},
+      selectedSwatches: {
+        'arch-tote': 'Honeyed Cognac',
+        'arch-crossbody': 'Warm Terracotta',
+        'arch-midi': 'Sunlit Sand',
+        'asuncion-tote': 'Honeyed Cognac',
+        'midi-structured-tote': 'Sunlit Sand',
+        'classic-crossbody': 'Warm Terracotta',
+        'soft-saddle-crossbody': 'Honeyed Cognac',
+        'slim-leather-folio': 'Soft Chalk'
+      },
+      activeDrawerPieceId: null,
+      drawerMonogramEnabled: false,
+      drawerMonogramText: '',
+      moodboardNotes: '• Explore 13.5" everyday tote handle drop so it slips effortlessly over a linen blazer.\n• Pair Honeyed Cognac and Soft Chalk hides with warm brushed brass.\n• Photograph inaugural campaign in natural morning courtyard light in Asunción.',
+      confirmResetMoodboard: false,
+      checkoutMode: false,
+      bag: [
+        {
+          id: 'asuncion-tote',
+          leather: 'Honeyed Cognac',
+          monogram: '',
+          qty: 1
+        }
+      ]
+    };
+
+    const FREE_SHIPPING_THRESHOLD = 500;
+    const FLAT_EXPRESS_SHIPPING = 35;
+
+    /* Safe session persistence for text & studio settings */
+    function saveStudioSettings() {
+      try {
+        const payload = {
+          brandName: state.brandName,
+          palette: state.palette,
+          customCopy: state.customCopy,
+          moodboardNotes: state.moodboardNotes
+        };
+        localStorage.setItem('montiel_studio_v1', JSON.stringify(payload));
+      } catch (err) {
+        /* Ignore storage quota errors gracefully */
+      }
+    }
+
+    function loadStudioSettings() {
+      try {
+        const raw = localStorage.getItem('montiel_studio_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.brandName) state.brandName = parsed.brandName;
+        if (parsed.palette) state.palette = parsed.palette;
+        if (parsed.customCopy) state.customCopy = parsed.customCopy;
+        if (typeof parsed.moodboardNotes === 'string') state.moodboardNotes = parsed.moodboardNotes;
+      } catch (err) {
+        /* Ignore corrupted storage */
+      }
+    }
+
+    /* Helper for live-editable copy blocks */
+    function copyAttr(key) {
+      return `data-copy-key="${key}" ${state.editCopyMode ? 'contenteditable="true" spellcheck="false"' : ''} oninput="saveLiveCopy('${key}', this.innerText)" onclick="handleEditableClick(event)"`;
+    }
+
+    function getCopy(key, fallback) {
+      return state.customCopy[key] !== undefined ? state.customCopy[key] : fallback;
+    }
+
+    function saveLiveCopy(key, text) {
+      state.customCopy[key] = text;
+      saveStudioSettings();
+    }
+
+    function handleEditableClick(event) {
+      if (state.editCopyMode) {
+        event.stopPropagation();
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       6. LUMINOUS SUNLIT EDITORIAL MOOD FRAME GENERATOR
+          (Zero generic stock photos; 100% sunlit architectural light + leather swatches + drag-and-drop user photo upload)
+       -------------------------------------------------------------------------- */
+    function renderMoodFrame({
+      frameKey,
+      aspectClass = 'aspect-[4/5]',
+      caption = '',
+      subCaption = '',
+      composition = 'slats',
+      leatherName = null,
+      scaleBadge = '',
+      extraClasses = '',
+      allowCardClick = false,
+      onCardClickJs = ''
+    }) {
+      const uploadedSrc = state.uploadedImages[frameKey];
+      const leatherObj = leatherName && LEATHERS[leatherName] ? LEATHERS[leatherName] : null;
+      const washBg = leatherObj ? leatherObj.wash : 'var(--bg-secondary)';
+
+      /* Distinct dappled morning light geometry per composition */
+      let lightOverlayHtml = '';
+      if (composition === 'slats') {
+        lightOverlayHtml = `
+          <div class="sunlight-wash absolute -inset-12" style="background:
+            repeating-linear-gradient(118deg, transparent 0px, transparent 38px, var(--sun-beam) 38px, var(--sun-beam) 68px),
+            radial-gradient(circle at 22% 18%, var(--sun-beam) 0%, transparent 62%);">
+          </div>
+        `;
+      } else if (composition === 'arch') {
+        lightOverlayHtml = `
+          <div class="sunlight-wash absolute inset-0" style="background:
+            radial-gradient(ellipse 78% 68% at 72% 24%, var(--sun-beam) 0%, transparent 68%),
+            radial-gradient(ellipse 65% 55% at 20% 82%, var(--sun-warmth) 0%, transparent 65%);">
+          </div>
+          <div class="absolute -bottom-12 right-8 w-56 h-72 rounded-t-full opacity-55 pointer-events-none" style="background: linear-gradient(180deg, var(--sun-beam), transparent); filter: blur(12px);"></div>
+        `;
+      } else if (composition === 'courtyard') {
+        lightOverlayHtml = `
+          <div class="sunlight-wash absolute -inset-8" style="background:
+            linear-gradient(135deg, var(--sun-beam) 0%, transparent 52%, var(--sun-warmth) 100%);">
+          </div>
+          <div class="absolute top-8 left-8 right-12 bottom-16 border border-white/40 rounded-sm pointer-events-none"></div>
+        `;
+      } else if (composition === 'brass') {
+        lightOverlayHtml = `
+          <div class="sunlight-wash absolute inset-0" style="background:
+            radial-gradient(circle at 65% 32%, var(--sun-beam) 0%, transparent 58%),
+            linear-gradient(160deg, transparent 30%, rgba(182, 150, 94, 0.16) 100%);">
+          </div>
+        `;
+      } else {
+        /* horizon */
+        lightOverlayHtml = `
+          <div class="sunlight-wash absolute inset-0" style="background:
+            linear-gradient(180deg, var(--sun-beam) 0%, transparent 58%, var(--sun-warmth) 100%);">
+          </div>
+          <div class="absolute inset-x-0 bottom-[34%] h-px bg-white/50 pointer-events-none"></div>
+        `;
+      }
+
+      /* Optional Floating Tactile Leather & Brass Swatch Composition */
+      const swatchCompositionHtml = leatherObj ? `
+        <div class="relative z-10 flex flex-col items-center justify-center pointer-events-none px-6 text-center">
+          <div class="relative flex items-center justify-center">
+            <!-- Soft linen backing card -->
+            <div class="w-28 h-36 sm:w-32 sm:h-40 rounded-md bg-white/65 backdrop-blur-xs border border-white/80 shadow-sm -rotate-3 translate-x-[-8px] translate-y-[4px]"></div>
+            <!-- Primary Tactile Full-Grain Leather Swatch -->
+            <div class="leather-chip-surface absolute w-28 h-36 sm:w-32 sm:h-40 rounded-md rotate-2" style="background-color: ${leatherObj.hex};"></div>
+            <!-- Brushed Brass Accent Bar -->
+            <div class="absolute -bottom-2.5 right-[-10px] w-9 h-2 rounded-full shadow-xs" style="background: linear-gradient(90deg, #C9AC74, #9F804A);"></div>
+          </div>
+          ${scaleBadge ? `<span class="mt-6 text-[10px] tracking-atelier uppercase ink-muted bg-white/65 backdrop-blur-xs px-3 py-1 rounded-full border border-white/60">${scaleBadge}</span>` : ''}
+        </div>
+      ` : `
+        <div class="relative z-10 flex flex-col items-center justify-center pointer-events-none px-8 text-center max-w-sm">
+          <span class="w-8 h-px mb-4" style="background-color: var(--accent-brass)"></span>
+          ${subCaption ? `<p class="font-serif italic text-lg sm:text-xl ink-primary/80 font-light leading-relaxed">${subCaption}</p>` : ''}
+        </div>
+      `;
+
+      const clickAttr = allowCardClick && onCardClickJs
+        ? `onclick="${onCardClickJs}"`
+        : `onclick="triggerFrameUpload('${frameKey}', event)"`;
+
+      return `
+        <div
+          data-frame-key="${frameKey}"
+          ${clickAttr}
+          ondragover="handleFrameDragOver(event, this)"
+          ondragleave="handleFrameDragLeave(event, this)"
+          ondrop="handleFrameDrop(event, '${frameKey}', this)"
+          style="background-color: ${washBg};"
+          class="mood-frame group ${aspectClass} ${extraClasses} rounded-lg flex flex-col justify-between select-none cursor-pointer"
+        >
+          ${uploadedSrc ? `
+            <!-- USER UPLOADED INSPIRATION PHOTO -->
+            <img src="${uploadedSrc}" alt="${caption || 'Studio inspiration'}" class="absolute inset-0 w-full h-full object-cover object-center fade-view" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#241F1C]/35 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+
+            <!-- Hover Replace / Reset Controls (Hidden in Pure Preview) -->
+            <div class="studio-hint relative z-20 p-3.5 flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <button
+                type="button"
+                onclick="triggerFrameUpload('${frameKey}', event)"
+                class="surface-elevated/90 backdrop-blur-md text-[10px] tracking-whisper uppercase px-3 py-1.5 rounded-full ink-primary border border-warm shadow-xs hover:border-[var(--accent-primary)]"
+              >
+                Replace Photo
+              </button>
+              <button
+                type="button"
+                onclick="resetFrameImage('${frameKey}', event)"
+                class="surface-elevated/90 backdrop-blur-md text-[10px] tracking-whisper uppercase px-3 py-1.5 rounded-full ink-muted hover:text-[var(--ink-primary)] border border-warm shadow-xs"
+              >
+                Reset
+              </button>
+            </div>
+
+            ${caption ? `
+              <div class="relative z-20 p-4 sm:p-5 mt-auto pointer-events-none">
+                <span class="inline-block text-[10px] tracking-whisper uppercase text-white/95 bg-[#241F1C]/35 backdrop-blur-xs px-3 py-1 rounded-full">${caption}</span>
+              </div>
+            ` : '<div></div>'}
+          ` : `
+            <!-- LUMINOUS SUNLIT ART-DIRECTION MOOD CANVAS -->
+            ${lightOverlayHtml}
+            <div class="linen-grain absolute inset-0"></div>
+
+            <!-- Subtle Top Bar with Upload Invitation -->
+            <div class="relative z-20 p-3.5 sm:p-4 flex items-center justify-between gap-2">
+              <span class="text-[9px] tracking-atelier uppercase ink-muted/80">${leatherName ? leatherName : 'Sunlit Canvas'}</span>
+              <button
+                type="button"
+                onclick="triggerFrameUpload('${frameKey}', event)"
+                class="studio-hint opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 surface-elevated/85 backdrop-blur-md border border-warm px-3 py-1 rounded-full text-[10px] tracking-whisper uppercase ink-primary hover:border-[var(--accent-primary)] shadow-2xs"
+              >
+                + Drop or Upload Photo
+              </button>
+            </div>
+
+            <!-- Center Tactile Material / Editorial Light Layer -->
+            <div class="relative z-10 flex-1 flex items-center justify-center py-4">
+              ${swatchCompositionHtml}
+            </div>
+
+            <!-- Quiet Bottom Art-Direction Caption -->
+            <div class="relative z-20 p-4 sm:p-5 flex items-end justify-between gap-3 pointer-events-none">
+              <span class="text-[10px] tracking-whisper uppercase ink-muted leading-snug">${caption}</span>
+              <span class="w-4 h-px mb-1.5" style="background-color: var(--accent-brass)"></span>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* --------------------------------------------------------------------------
+       7. HTML5 FILE READER UPLOAD & DRAG-AND-DROP HANDLERS
+       -------------------------------------------------------------------------- */
+    function triggerFrameUpload(frameKey, event) {
+      if (event) event.stopPropagation();
+      if (state.purePreview) return;
+      state.pendingUploadFrameKey = frameKey;
+      const input = document.getElementById('single-frame-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    function handleSingleFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !state.pendingUploadFrameKey) return;
+      readImageIntoFrame(file, state.pendingUploadFrameKey);
+    }
+
+    function handleFrameDragOver(event, el) {
+      if (state.purePreview) return;
+      event.preventDefault();
+      event.stopPropagation();
+      el.classList.add('drag-over');
+    }
+
+    function handleFrameDragLeave(event, el) {
+      event.preventDefault();
+      event.stopPropagation();
+      el.classList.remove('drag-over');
+    }
+
+    function handleFrameDrop(event, frameKey, el) {
+      if (state.purePreview) return;
+      event.preventDefault();
+      event.stopPropagation();
+      el.classList.remove('drag-over');
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        readImageIntoFrame(file, frameKey);
+      }
+    }
+
+    function readImageIntoFrame(file, frameKey) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.uploadedImages[frameKey] = e.target.result;
+        renderApp();
+        if (state.activeDrawerPieceId) {
+          renderPieceDrawerContent();
+        }
+        showToast('Inspiration photo placed on canvas');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetFrameImage(frameKey, event) {
+      if (event) event.stopPropagation();
+      delete state.uploadedImages[frameKey];
+      renderApp();
+      if (state.activeDrawerPieceId) {
+        renderPieceDrawerContent();
+      }
+      showToast('Restored sunlit mood frame');
+    }
+
+    /* Multi-photo uploader for the Moodboard playground */
+    function triggerMultiMoodboardUpload() {
+      const input = document.getElementById('multi-moodboard-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    function handleMultiMoodboardFiles(event) {
+      const files = Array.from(event.target.files || []).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      /* Fill empty moodboard slots first, then cycle from slot 1 */
+      const slotKeys = MOODBOARD_SLOTS.map(s => s.frameKey);
+      const emptyKeys = slotKeys.filter(k => !state.uploadedImages[k]);
+      const targetOrder = [...emptyKeys, ...slotKeys];
+
+      let loadedCount = 0;
+      const countToLoad = Math.min(files.length, slotKeys.length);
+
+      files.slice(0, countToLoad).forEach((file, idx) => {
+        const key = targetOrder[idx];
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          state.uploadedImages[key] = e.target.result;
+          loadedCount += 1;
+          if (loadedCount === countToLoad) {
+            renderApp();
+            showToast(`Added ${loadedCount} inspiration ${loadedCount === 1 ? 'photo' : 'photos'} to moodboard`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       8. VIEW 1: HOME (THE FLAGSHIP VISION)
+       -------------------------------------------------------------------------- */
+    function renderHomeView() {
+      const archetypesHtml = ARCHETYPES.map(arch => {
+        const activeShade = state.selectedSwatches[arch.id] || arch.swatches[0];
+
+        const dotsHtml = arch.swatches.map(shade => {
+          const selected = shade === activeShade;
+          return `
+            <button
+              type="button"
+              onclick="event.stopPropagation(); selectSwatch('${arch.id}', '${shade}')"
+              title="${shade}"
+              aria-label="${shade}"
+              class="w-3.5 h-3.5 rounded-full border transition-transform ${selected ? 'ring-1 ring-offset-2 ring-[var(--ink-primary)] scale-110' : 'border-black/15 hover:scale-110'}"
+              style="background-color: ${LEATHERS[shade].hex}"
+            ></button>
+          `;
+        }).join('');
+
+        return `
+          <article class="space-y-4">
+            ${renderMoodFrame({
+              frameKey: arch.frameKey,
+              aspectClass: 'aspect-[4/5]',
+              caption: arch.frameCaption,
+              composition: arch.composition,
+              leatherName: activeShade,
+              scaleBadge: arch.scaleTag,
+              allowCardClick: true,
+              onCardClickJs: `openPieceDrawer('${arch.capsuleTarget}', '${activeShade}')`
+            })}
+
+            <div class="pt-1 space-y-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <div>
+                  <span class="text-[10px] tracking-atelier uppercase ink-muted mr-2">${arch.index}</span>
+                  <h3
+                    onclick="openPieceDrawer('${arch.capsuleTarget}', '${activeShade}')"
+                    class="inline font-serif text-2xl font-light ink-primary cursor-pointer hover:opacity-75 transition-opacity"
+                    ${copyAttr(arch.titleKey)}
+                  >${getCopy(arch.titleKey, arch.titleDefault)}</h3>
+                </div>
+                <span class="text-xs ink-primary font-light whitespace-nowrap">${arch.priceLabel}</span>
+              </div>
+
+              <p class="text-xs ink-muted font-light leading-relaxed" ${copyAttr(arch.subKey)}>${getCopy(arch.subKey, arch.subDefault)}</p>
+
+              <div class="flex items-center justify-between pt-1.5">
+                <div class="flex items-center gap-2.5">
+                  ${dotsHtml}
+                  <span class="text-[10px] ink-muted font-light ml-1">${activeShade}</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="openPieceDrawer('${arch.capsuleTarget}', '${activeShade}')"
+                  class="text-[10px] tracking-whisper uppercase ink-primary border-b border-warm hover:border-[var(--ink-primary)] pb-0.5 transition-colors"
+                >
+                  Explore
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <div class="fade-view">
+
+          <!-- SUNLIT SPLIT EDITORIAL HERO -->
+          <section class="max-w-[1460px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-14 lg:pt-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+              <!-- Spacious Typographic Opening -->
+              <div class="lg:col-span-6 space-y-6 sm:space-y-8 py-4 lg:pr-6">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-px" style="background-color: var(--accent-brass)"></span>
+                  <span class="text-[10px] tracking-atelier uppercase ink-muted" ${copyAttr('hero_eyebrow')}>${getCopy('hero_eyebrow', 'Asunción · Inaugural Capsule')}</span>
+                </div>
+
+                <h1
+                  class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-light ink-primary leading-[1.06] tracking-[-0.01em]"
+                  ${copyAttr('hero_headline')}
+                >${getCopy('hero_headline', 'Shaped by warm light, carried every day.')}</h1>
+
+                <p
+                  class="text-sm sm:text-[15px] ink-muted font-light leading-relaxed max-w-lg"
+                  ${copyAttr('hero_subline')}
+                >${getCopy('hero_subline', 'Sculptural full-grain leather goods handcrafted in Asunción—uniting sunlit warmth, quiet proportion, and enduring daily utility.')}</p>
+
+                <div class="pt-2 flex flex-wrap items-center gap-5">
+                  <button
+                    onclick="navigate('collection')"
+                    class="bg-ink text-[10px] tracking-atelier uppercase px-8 py-4 rounded-md transition-colors"
+                  >
+                    Explore the Capsule
+                  </button>
+                  <button
+                    onclick="navigate('moodboard')"
+                    class="text-[11px] tracking-whisper uppercase ink-primary border-b border-[var(--ink-primary)]/40 hover:border-[var(--ink-primary)] pb-1 transition-colors"
+                  >
+                    Open Moodboard
+                  </button>
+                </div>
+
+                <p class="studio-hint text-[11px] ink-muted/85 font-light pt-2 flex items-center gap-2">
+                  <span style="color: var(--accent-brass)">✦</span>
+                  <span>Tip: Click or drag any photo onto a visual frame to preview your own creative direction.</span>
+                </p>
+              </div>
+
+              <!-- Tall Luminous Sunlit Campaign Frame -->
+              <div class="lg:col-span-6">
+                ${renderMoodFrame({
+                  frameKey: 'home_hero_campaign',
+                  aspectClass: 'aspect-[4/5] sm:aspect-[5/6]',
+                  caption: 'Campaign Frame 01 · Morning Light & Movement',
+                  subCaption: 'Morning Courtyard Light, Warm Linen & Supple Full-Grain Hide',
+                  composition: 'arch'
+                })}
+              </div>
+
+            </div>
+          </section>
+
+          <!-- THE CORE SILHOUETTES (3 CURATED ARCHETYPES — LESS IS MORE) -->
+          <section class="max-w-[1460px] mx-auto px-4 sm:px-8 lg:px-14 pt-24 sm:pt-32">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+              <div class="space-y-2">
+                <span class="block text-[10px] tracking-atelier uppercase ink-muted">The Core Silhouettes</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-light ink-primary" ${copyAttr('home_silhouettes_heading')}>${getCopy('home_silhouettes_heading', 'Three Considered Everyday Forms')}</h2>
+              </div>
+              <button onclick="navigate('collection')" class="self-start sm:self-auto text-[10px] tracking-atelier uppercase ink-muted hover:text-[var(--ink-primary)] border-b border-warm pb-1 transition-colors">
+                View 5-Piece Capsule
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+              ${archetypesHtml}
+            </div>
+          </section>
+
+          <!-- QUIET PHILOSOPHY BANNER -->
+          <section class="max-w-[1460px] mx-auto px-4 sm:px-8 lg:px-14 pt-24 sm:pt-32">
+            <div class="relative overflow-hidden surface-secondary border border-warm rounded-xl px-6 py-16 sm:px-14 sm:py-24 text-center">
+              <div class="sunlight-wash absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 25% 20%, var(--sun-beam) 0%, transparent 60%);"></div>
+              <div class="linen-grain absolute inset-0"></div>
+
+              <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+                <span class="block text-[10px] tracking-atelier uppercase ink-muted">Asunción · Craft &amp; Provenance</span>
+                <h2
+                  class="font-serif text-2xl sm:text-4xl font-light italic ink-primary leading-relaxed"
+                  ${copyAttr('philosophy_quote')}
+                >${getCopy('philosophy_quote', '“Luxury felt quietly in the hand—the warmth of natural grain, the patience of a saddle stitch, and the skilled women artisans who bring every piece to life.”')}</h2>
+                <p
+                  class="text-xs sm:text-sm ink-muted font-light leading-relaxed max-w-xl mx-auto"
+                  ${copyAttr('philosophy_body')}
+                >${getCopy('philosophy_body', 'Each silhouette is assembled in small runs in Asunción using locally selected full-grain hides, hand-painted edges, and solid brass—supporting women-led workshop mastery and independent livelihood.')}</p>
+                <div class="pt-2">
+                  <button onclick="navigate('story')" class="text-[10px] tracking-atelier uppercase ink-primary border-b border-[var(--ink-primary)] pb-1 hover:opacity-70 transition-opacity">
+                    Read Our Story
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3-FRAME CREATIVE LOOKBOOK STRIP ("LIGHT & PROPORTION") -->
+          <section class="max-w-[1460px] mx-auto px-4 sm:px-8 lg:px-14 pt-24 sm:pt-32">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+              <div class="space-y-2">
+                <span class="block text-[10px] tracking-atelier uppercase ink-muted">Editorial Direction</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-light ink-primary" ${copyAttr('lookbook_heading')}>${getCopy('lookbook_heading', 'Light & Proportion')}</h2>
+              </div>
+              <p class="studio-hint text-xs ink-muted font-light">Drop inspiration photography into any frame below</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <div class="md:col-span-5">
+                ${renderMoodFrame({
+                  frameKey: 'lookbook_frame_1',
+                  aspectClass: 'aspect-[4/5]',
+                  caption: 'Lookbook 01 · Morning Light',
+                  subCaption: 'Warm Linen, Unhurried Mornings & Sunlit Stone',
+                  composition: 'slats'
+                })}
+              </div>
+
+              <div class="md:col-span-4 md:mt-12">
+                ${renderMoodFrame({
+                  frameKey: 'lookbook_frame_2',
+                  aspectClass: 'aspect-square',
+                  caption: 'Lookbook 02 · Tactile Leather & Brass',
+                  subCaption: 'Saddle Stitching, Painted Edges & Soft Brass',
+                  composition: 'brass'
+                })}
+              </div>
+
+              <div class="md:col-span-3">
+                ${renderMoodFrame({
+                  frameKey: 'lookbook_frame_3',
+                  aspectClass: 'aspect-[3/4]',
+                  caption: 'Lookbook 03 · Effortless Scale',
+                  subCaption: '12 to 14 in Everyday Proportion',
+                  composition: 'horizon'
+                })}
+              </div>
+            </div>
+          </section>
+
+        </div>
+      `;
+    }
+
+    /* --------------------------------------------------------------------------
+       9. VIEW 2: COLLECTION VIEW (5-PIECE CAPSULE + SERENE PIECE DRAWER)
+       -------------------------------------------------------------------------- */
+    function renderCollectionView() {
+      const filters = [
+        { key: 'All', label: 'All Pieces' },
+        { key: 'Everyday Totes', label: 'Everyday Totes (12–14")' },
+        { key: 'Crossbody', label: 'Crossbody' },
+        { key: 'Small Goods', label: 'Small Goods' }
+      ];
+
+      const visiblePieces = state.collectionFilter === 'All'
+        ? CAPSULE
+        : CAPSULE.filter(p => p.category === state.collectionFilter);
+
+      const cardsHtml = visiblePieces.map(piece => {
+        const activeShade = state.selectedSwatches[piece.id] || piece.swatches[0];
+
+        const swatchButtons = piece.swatches.map(shade => {
+          const isSelected = shade === activeShade;
+          return `
+            <button
+              type="button"
+              onclick="event.stopPropagation(); selectSwatch('${piece.id}', '${shade}')"
+              title="${shade}"
+              class="w-3.5 h-3.5 rounded-full border transition-transform ${isSelected ? 'ring-1 ring-offset-2 ring-[var(--ink-primary)] scale-110' : 'border-black/15 hover:scale-110'}"
+              style="background-color: ${LEATHERS[shade].hex}"
+            ></button>
+          `;
+        }).join('');
+
+        return `
+          <article class="space-y-4">
+            ${renderMoodFrame({
+              frameKey: piece.frameKey,
+              aspectClass: 'aspect-[4/5]',
+              caption: piece.frameCaption,
+              composition: piece.composition,
+              leatherName: activeShade,
+              scaleBadge: piece.widthLabel,
+              allowCardClick: true,
+              onCardClickJs: `openPieceDrawer('${piece.id}', '${activeShade}')`
+            })}
+
+            <div class="pt-1 space-y-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3
+                  onclick="openPieceDrawer('${piece.id}', '${activeShade}')"
+                  class="font-serif text-2xl font-light ink-primary cursor-pointer hover:opacity-75 transition-opacity"
+                >${piece.name}</h3>
+                <span class="text-xs ink-primary font-light">$${piece.price}</span>
+              </div>
+
+              <p class="text-xs ink-muted font-light">${piece.widthLabel} · ${activeShade}</p>
+
+              <div class="flex items-center justify-between pt-1.5">
+                <div class="flex items-center gap-2.5">
+                  ${swatchButtons}
+                </div>
+                <button
+                  type="button"
+                  onclick="openPieceDrawer('${piece.id}', '${activeShade}')"
+                  class="text-[10px] tracking-whisper uppercase ink-primary border-b border-warm hover:border-[var(--ink-primary)] pb-0.5 transition-colors"
+                >
+                  Piece Details
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <div class="fade-view max-w-[1460px] mx-auto px-4 sm:px-8 lg:px-14 pt-12 sm:pt-16">
+
+          <!-- Capsule Header -->
+          <div class="max-w-2xl space-y-3 pb-10">
+            <span class="block text-[10px] tracking-atelier uppercase ink-muted">Inaugural Capsule · Asunción</span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-light ink-primary" ${copyAttr('collection_title')}>${getCopy('collection_title', 'Five Essential Silhouettes')}</h1>
+            <p class="text-xs sm:text-sm ink-muted font-light leading-relaxed" ${copyAttr('collection_sub')}>${getCopy('collection_sub', 'Focused around structured 12 to 14 inch everyday totes, sculptural crossbody bags, and companion leather folios.')}</p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="py-4 border-y border-warm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar">
+              ${filters.map(f => {
+                const active = state.collectionFilter === f.key;
+                return `
+                  <button
+                    onclick="setCollectionFilter('${f.key}')"
+                    class="text-[10px] tracking-whisper uppercase px-4 py-2 rounded-full transition-colors whitespace-nowrap ${active ? 'bg-ink' : 'ink-muted hover:text-[var(--ink-primary)]'}"
+                  >
+                    ${f.label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <span class="text-[11px] ink-muted font-light">${visiblePieces.length} ${visiblePieces.length === 1 ? 'Piece' : 'Pieces'}</span>
+          </div>
+
+          <!-- Spacious 3-Column Capsule Grid -->
+          <div class="pt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+            ${cardsHtml}
+          </div>
+
+        </div>
+      `;
+    }
+
+    function setCollectionFilter(filterKey) {
+      state.collectionFilter = filterKey;
+      renderApp();
+    }
+
+    function selectSwatch(targetId, shadeName) {
+      state.selectedSwatches[targetId] = shadeName;
+      renderApp();
+      if (state.activeDrawerPieceId === targetId) {
+        renderPieceDrawerContent();
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       10. SERENE PIECE DETAIL DRAWER
+       -------------------------------------------------------------------------- */
+    function openPieceDrawer(pieceId, preferredShade) {
+      const piece = CAPSULE.find(p => p.id === pieceId) || CAPSULE[0];
+      state.activeDrawerPieceId = piece.id;
+      if (preferredShade && LEATHERS[preferredShade]) {
+        state.selectedSwatches[piece.id] = preferredShade;
+      }
+      state.drawerMonogramEnabled = false;
+      state.drawerMonogramText = '';
+      renderPieceDrawerContent();
+      document.getElementById('piece-drawer').classList.remove('hidden');
+    }
+
+    function closePieceDrawer() {
+      state.activeDrawerPieceId = null;
+      document.getElementById('piece-drawer').classList.add('hidden');
+    }
+
+    function renderPieceDrawerContent() {
+      const piece = CAPSULE.find(p => p.id === state.activeDrawerPieceId);
+      if (!piece) return;
+
+      const activeShade = state.selectedSwatches[piece.id] || piece.swatches[0];
+      const shadeInfo = LEATHERS[activeShade];
+
+      const body = document.getElementById('piece-drawer-body');
+      body.innerHTML = `
+        <div class="space-y-7">
+          <div class="flex items-center justify-between border-b border-warm pb-4">
+            <span class="text-[10px] tracking-atelier uppercase ink-muted"><span class="brand-wordmark-live uppercase">${escapeHtml(state.brandName)}</span> · Asunción</span>
+            <button onclick="closePieceDrawer()" class="text-[10px] tracking-atelier uppercase ink-muted hover:text-[var(--ink-primary)] p-1">Close</button>
+          </div>
+
+          <!-- Sunlit Frame or Uploaded Sketch/Photo inside Drawer -->
+          ${renderMoodFrame({
+            frameKey: piece.frameKey,
+            aspectClass: 'aspect-[4/4]',
+            caption: piece.frameCaption,
+            composition: piece.composition,
+            leatherName: activeShade,
+            scaleBadge: piece.widthLabel
+          })}
+
+          <!-- Title & Price -->
+          <div class="space-y-2 border-b border-warm pb-5">
+            <div class="flex items-baseline justify-between gap-4">
+              <h2 class="font-serif text-3xl font-light ink-primary">${piece.name}</h2>
+              <span class="text-base ink-primary font-light">$${piece.price} USD</span>
+            </div>
+            <p class="text-xs ink-muted font-light leading-relaxed">${piece.proportion}</p>
+          </div>
+
+          <!-- Leather Tone Selector -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[10px] tracking-atelier uppercase ink-muted">Leather Hide</span>
+              <span class="ink-primary font-normal">${activeShade}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              ${piece.swatches.map(shade => {
+                const selected = shade === activeShade;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectSwatch('${piece.id}', '${shade}')"
+                    aria-label="${shade}"
+                    class="w-7 h-7 rounded-full border transition-transform ${selected ? 'ring-1 ring-offset-2 ring-[var(--ink-primary)] scale-105' : 'border-black/15 hover:scale-105'}"
+                    style="background-color: ${LEATHERS[shade].hex}"
+                  ></button>
+                `;
+              }).join('')}
+            </div>
+            <p class="text-[11px] ink-muted font-light">${shadeInfo.note}</p>
+          </div>
+
+          <!-- Subtle Blind Monogram Option -->
+          <div class="space-y-2.5 pt-1">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer text-xs ink-primary font-light">
+              <input
+                type="checkbox"
+                ${state.drawerMonogramEnabled ? 'checked' : ''}
+                onchange="toggleDrawerMonogram(this.checked)"
+                class="accent-[#9E5A34] rounded"
+              />
+              <span>Complimentary blind monogram (up to 3 initials)</span>
+            </label>
+            ${state.drawerMonogramEnabled ? `
+              <div class="flex items-center gap-3 pt-1">
+                <input
+                  type="text"
+                  maxlength="3"
+                  value="${escapeHtml(state.drawerMonogramText)}"
+                  oninput="state.drawerMonogramText = this.value.toUpperCase().replace(/[^A-Z.]/g, '').slice(0, 3); this.value = state.drawerMonogramText;"
+                  placeholder="A.M"
+                  class="w-24 surface-primary border border-warm rounded-md px-3 py-1.5 text-xs uppercase tracking-[0.25em] ink-primary focus:outline-none focus:border-[var(--accent-primary)]"
+                />
+                <span class="text-[11px] ink-muted font-light">Subtly blind-pressed inside leather tab</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Craft & Shipping Notes -->
+          <div class="surface-secondary border border-warm rounded-lg p-4 space-y-2 text-xs ink-muted font-light leading-relaxed">
+            <p class="ink-primary font-normal text-[11px] tracking-whisper uppercase">Craft &amp; Provenance</p>
+            <p>${piece.craftNote}</p>
+            <p class="pt-1 text-[11px]">· Complimentary DHL Express shipping on orders above $500 USD.</p>
+          </div>
+
+          <!-- Add to Bag -->
+          <button
+            type="button"
+            onclick="addDrawerPieceToBag()"
+            class="w-full bg-ink text-[10px] tracking-atelier uppercase py-4 rounded-md transition-colors"
+          >
+            Add to Bag — $${piece.price} USD
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleDrawerMonogram(checked) {
+      state.drawerMonogramEnabled = checked;
+      if (!checked) state.drawerMonogramText = '';
+      renderPieceDrawerContent();
+    }
+
+    /* --------------------------------------------------------------------------
+       11. VIEW 3: OUR STORY & CRAFT VIEW (LUXURY BRAND BOOK)
+       -------------------------------------------------------------------------- */
+    function renderStoryView() {
+      return `
+        <div class="fade-view max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-14 pt-12 sm:pt-20 space-y-24 sm:space-y-32">
+
+          <!-- Chapter 01: The Vision -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <span class="block text-[10px] tracking-atelier uppercase ink-muted">01 · The Vision</span>
+              <h1 class="font-serif text-4xl sm:text-5xl font-light ink-primary leading-tight" ${copyAttr('story_1_title')}>${getCopy('story_1_title', 'South American warmth meets calm everyday form.')}</h1>
+              <p class="text-sm ink-muted font-light leading-relaxed" ${copyAttr('story_1_body')}>${getCopy('story_1_body', 'Conceived in Asunción, our house creates understated leather companions shaped by morning light, generous architectural lines, and effortless daily movement. Every silhouette is designed to feel intuitive from the very first carry.')}</p>
+            </div>
+            <div class="lg:col-span-6">
+              ${renderMoodFrame({
+                frameKey: 'story_vision_frame',
+                aspectClass: 'aspect-[5/4]',
+                caption: 'Chapter 01 · Asunción Morning Light',
+                subCaption: 'Warm Courtyard Architecture & Calm Proportion',
+                composition: 'arch'
+              })}
+            </div>
+          </section>
+
+          <!-- Chapter 02: Material Honesty -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div class="lg:col-span-6 order-2 lg:order-1">
+              ${renderMoodFrame({
+                frameKey: 'story_material_frame',
+                aspectClass: 'aspect-[5/4]',
+                caption: 'Chapter 02 · Full-Grain Hides & Warm Brass',
+                composition: 'brass',
+                leatherName: 'Honeyed Cognac',
+                scaleBadge: 'Natural Patina'
+              })}
+            </div>
+            <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+              <span class="block text-[10px] tracking-atelier uppercase ink-muted">02 · Material Honesty</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-light ink-primary leading-tight" ${copyAttr('story_2_title')}>${getCopy('story_2_title', 'Supple full-grain leather chosen to age with grace.')}</h2>
+              <p class="text-sm ink-muted font-light leading-relaxed" ${copyAttr('story_2_body')}>${getCopy('story_2_body', 'We work exclusively with locally sourced full-grain hides prized for their natural hand-feel and quiet strength. Paired with warm solid brass and unbleached cotton linings, each hide develops a luminous personal patina over time.')}</p>
+            </div>
+          </section>
+
+          <!-- Chapter 03: Artisanal Hands -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <span class="block text-[10px] tracking-atelier uppercase ink-muted">03 · Artisanal Hands</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-light ink-primary leading-tight" ${copyAttr('story_3_title')}>${getCopy('story_3_title', 'Saddle-stitched by hand in women-led workshops.')}</h2>
+              <p class="text-sm ink-muted font-light leading-relaxed" ${copyAttr('story_3_body')}>${getCopy('story_3_body', 'Every tote and crossbody is assembled in small batches in partnership with women’s artisanal workshops in Paraguay—honoring traditional two-needle saddle stitching, hand-painted edges, fair remuneration, and lasting economic independence.')}</p>
+            </div>
+            <div class="lg:col-span-6">
+              ${renderMoodFrame({
+                frameKey: 'story_artisan_frame',
+                aspectClass: 'aspect-[5/4]',
+                caption: 'Chapter 03 · Two-Needle Saddle Stitch & Edge Paint',
+                subCaption: 'Skilled Hands, Quiet Pride & Unhurried Assembly',
+                composition: 'courtyard'
+              })}
+            </div>
+          </section>
+
+          <!-- Chapter 04: Client Care & Express Shipping -->
+          <section id="care-section" class="surface-secondary border border-warm rounded-xl p-8 sm:p-14">
+            <div class="max-w-xl mb-10 space-y-2">
+              <span class="block text-[10px] tracking-atelier uppercase ink-muted">04 · Client Care</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-light ink-primary">Thoughtful Delivery &amp; Lasting Care</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4 border-t border-warm text-xs font-light leading-relaxed ink-muted">
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl ink-primary font-normal">DHL Express Shipping</h3>
+                <p>Complimentary international DHL Express shipping on all orders above $500 USD ($35 USD flat rate below $500), arriving within 3 to 5 business days.</p>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl ink-primary font-normal">Signature Presentation</h3>
+                <p>Each piece travels inside a breathable unbleached Asunción cotton dust bag, ready for lifelong wardrobe storage or gifting.</p>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl ink-primary font-normal">Returns &amp; Nourishment</h3>
+                <p>Uncarried pieces may be returned within 21 days. Condition full-grain leather twice yearly with a neutral balm and store upright away from direct heat.</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      `;
+    }
+
+    /* --------------------------------------------------------------------------
+       12. VIEW 4: INTERACTIVE MOODBOARD VIEW (CREATIVE PLAYGROUND)
+       -------------------------------------------------------------------------- */
+    function renderMoodboardView() {
+      const paletteStripHtml = Object.entries(LEATHERS).map(([name, info]) => `
+        <div class="surface-elevated border border-warm rounded-lg p-3 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-md flex-shrink-0 shadow-xs border border-black/10" style="background-color: ${info.hex}"></span>
+          <div class="min-w-0">
+            <p class="text-xs ink-primary font-normal truncate">${name}</p>
+            <p class="text-[10px] tracking-whisper uppercase ink-muted">${info.hex}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const slotsHtml = MOODBOARD_SLOTS.map(slot => `
+        <div class="${slot.colSpan} space-y-2.5">
+          ${renderMoodFrame({
+            frameKey: slot.frameKey,
+            aspectClass: slot.aspect,
+            caption: `Frame ${slot.index} · ${getCopy(slot.captionKey, slot.defaultCaption)}`,
+            subCaption: slot.sub,
+            composition: slot.composition
+          })}
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <p class="text-xs ink-primary font-light" ${copyAttr(slot.captionKey)}>${getCopy(slot.captionKey, slot.defaultCaption)}</p>
+            <span class="text-[10px] tracking-atelier uppercase ink-muted">${slot.index}</span>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="fade-view max-w-[1460px] mx-auto px-4 sm:px-8 lg:px-14 pt-12 sm:pt-16 space-y-14">
+
+          <!-- Moodboard Studio Header -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-warm">
+            <div class="space-y-2.5 max-w-2xl">
+              <span class="block text-[10px] tracking-atelier uppercase ink-muted"><span class="brand-wordmark-live uppercase">${escapeHtml(state.brandName)}</span> · Creative Direction</span>
+              <h1 class="font-serif text-4xl sm:text-5xl font-light ink-primary" ${copyAttr('moodboard_heading')}>${getCopy('moodboard_heading', 'Sunlit Atelier Moodboard')}</h1>
+              <p class="text-xs sm:text-sm ink-muted font-light leading-relaxed">
+                Drop sketches, leather textures, brass details, or sunlit architectural photos onto any frame to envision the world of the brand.
+              </p>
+            </div>
+
+            <div class="studio-hint flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="triggerMultiMoodboardUpload()"
+                class="bg-ink text-[10px] tracking-atelier uppercase px-5 py-3 rounded-md transition-colors"
+              >
+                + Upload Inspiration Photos
+              </button>
+
+              ${state.confirmResetMoodboard ? `
+                <div class="inline-flex items-center gap-2 surface-secondary border border-warm px-3 py-2 rounded-md">
+                  <span class="text-[10px] uppercase tracking-whisper ink-primary">Clear photos?</span>
+                  <button onclick="confirmClearMoodboardImages()" class="text-[10px] uppercase tracking-whisper accent-cognac font-medium">Yes</button>
+                  <button onclick="state.confirmResetMoodboard = false; renderApp();" class="text-[10px] uppercase tracking-whisper ink-muted">No</button>
+                </div>
+              ` : `
+                <button
+                  type="button"
+                  onclick="state.confirmResetMoodboard = true; renderApp();"
+                  class="text-[10px] tracking-whisper uppercase px-4 py-3 rounded-md border border-warm ink-muted hover:text-[var(--ink-primary)] transition-colors"
+                >
+                  Clear Photos
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- Leather & Hide Color Chips Strip -->
+          <div class="space-y-3">
+            <span class="block text-[10px] tracking-atelier uppercase ink-muted">House Leather Palette</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+              ${paletteStripHtml}
+            </div>
+          </div>
+
+          <!-- 6 Asymmetric Moodboard Frames -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-9 items-start">
+            ${slotsHtml}
+          </div>
+
+          <!-- Founder's Creative Scratchpad Note Card -->
+          <div class="surface-secondary border border-warm rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-4 space-y-2">
+              <span class="block text-[10px] tracking-atelier uppercase ink-muted">Creative Director Notes</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-light ink-primary">Atelier Scratchpad</h2>
+              <p class="text-xs ink-muted font-light leading-relaxed">
+                Jot down thoughts on tote proportions, hardware finishes, lining fabrics, or launch ideas. Notes save automatically in your browser.
+              </p>
+            </div>
+            <div class="lg:col-span-8">
+              <textarea
+                rows="5"
+                oninput="state.moodboardNotes = this.value; saveStudioSettings();"
+                placeholder="Write creative notes, dimensions, leather pairings..."
+                class="w-full surface-elevated border border-warm rounded-lg p-4 sm:p-5 text-xs sm:text-sm ink-primary font-light leading-relaxed focus:outline-none focus:border-[var(--accent-primary)] resize-y"
+              >${escapeHtml(state.moodboardNotes)}</textarea>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function confirmClearMoodboardImages() {
+      MOODBOARD_SLOTS.forEach(s => delete state.uploadedImages[s.frameKey]);
+      state.confirmResetMoodboard = false;
+      renderApp();
+      showToast('Moodboard frames reset to sunlit canvas');
+    }
+
+    /* --------------------------------------------------------------------------
+       13. SHOPPING BAG & CALM CHECKOUT PREVIEW
+       -------------------------------------------------------------------------- */
+    function addDrawerPieceToBag() {
+      const piece = CAPSULE.find(p => p.id === state.activeDrawerPieceId);
+      if (!piece) return;
+
+      const leather = state.selectedSwatches[piece.id] || piece.swatches[0];
+      const monogram = state.drawerMonogramEnabled ? state.drawerMonogramText.trim() : '';
+
+      const existing = state.bag.find(
+        item => item.id === piece.id && item.leather === leather && item.monogram === monogram
+      );
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ id: piece.id, leather, monogram, qty: 1 });
+      }
+
+      closePieceDrawer();
+      state.checkoutMode = false;
+      renderBagDrawer();
+      toggleBag(true);
+    }
+
+    function changeBagQty(idx, delta) {
+      if (!state.bag[idx]) return;
+      state.bag[idx].qty += delta;
+      if (state.bag[idx].qty <= 0) {
+        state.bag.splice(idx, 1);
+      }
+      renderBagDrawer();
+    }
+
+    function computeBagTotals() {
+      let subtotal = 0;
+      let count = 0;
+      state.bag.forEach(item => {
+        const piece = CAPSULE.find(p => p.id === item.id);
+        if (piece) {
+          subtotal += piece.price * item.qty;
+          count += item.qty;
+        }
+      });
+      const shipping = subtotal === 0 ? 0 : subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_EXPRESS_SHIPPING;
+      return { subtotal, shipping, total: subtotal + shipping, count };
+    }
+
+    function renderBagDrawer() {
+      const { subtotal, shipping, total, count } = computeBagTotals();
+      document.getElementById('header-bag-count').textContent = count;
+
+      const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      document.getElementById('bag-shipping-progress').style.width = pct + '%';
+
+      const shipLabel = document.getElementById('bag-shipping-label');
+      if (subtotal === 0) {
+        shipLabel.textContent = 'Complimentary DHL Express shipping above $500 USD';
+      } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        shipLabel.textContent = 'Complimentary DHL Express shipping unlocked';
+      } else {
+        shipLabel.textContent = `Add $${FREE_SHIPPING_THRESHOLD - subtotal} USD for complimentary DHL Express shipping`;
+      }
+
+      const container = document.getElementById('bag-items-container');
+      const footerSummary = document.getElementById('bag-footer-summary');
+
+      if (state.checkoutMode) {
+        footerSummary.classList.add('hidden');
+        container.innerHTML = `
+          <div class="space-y-6 fade-view">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] tracking-atelier uppercase ink-muted">Checkout Preview</span>
+              <button onclick="state.checkoutMode = false; renderBagDrawer();" class="text-[10px] tracking-whisper uppercase ink-primary underline underline-offset-4">Back to Bag</button>
+            </div>
+
+            <form onsubmit="submitOrderPreview(event)" class="space-y-4">
+              <div>
+                <label class="block text-[10px] tracking-whisper uppercase ink-muted mb-1">Full Name</label>
+                <input type="text" required placeholder="Camila Laurent" class="w-full surface-primary border border-warm rounded-md px-3.5 py-2.5 text-xs ink-primary focus:outline-none focus:border-[var(--accent-primary)]" />
+              </div>
+              <div>
+                <label class="block text-[10px] tracking-whisper uppercase ink-muted mb-1">Email</label>
+                <input type="email" required placeholder="camila@domain.com" class="w-full surface-primary border border-warm rounded-md px-3.5 py-2.5 text-xs ink-primary focus:outline-none focus:border-[var(--accent-primary)]" />
+              </div>
+              <div>
+                <label class="block text-[10px] tracking-whisper uppercase ink-muted mb-1">Delivery City &amp; Country</label>
+                <input type="text" required placeholder="New York, United States" class="w-full surface-primary border border-warm rounded-md px-3.5 py-2.5 text-xs ink-primary focus:outline-none focus:border-[var(--accent-primary)]" />
+              </div>
+
+              <div class="surface-secondary border border-warm rounded-md p-4 space-y-1.5 text-xs font-light">
+                <div class="flex justify-between ink-muted">
+                  <span>Pieces (${count})</span>
+                  <span class="ink-primary">$${subtotal.toLocaleString('en-US')} USD</span>
+                </div>
+                <div class="flex justify-between ink-muted">
+                  <span>DHL Express</span>
+                  <span class="ink-primary">${shipping === 0 ? 'Complimentary' : '$' + shipping + ' USD'}</span>
+                </div>
+                <div class="flex justify-between font-normal ink-primary pt-2 border-t border-warm">
+                  <span>Total</span>
+                  <span>$${total.toLocaleString('en-US')} USD</span>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-ink text-[10px] tracking-atelier uppercase py-4 rounded-md transition-colors">
+                Place Preview Order — $${total.toLocaleString('en-US')} USD
+              </button>
+            </form>
+          </div>
+        `;
+        return;
+      }
+
+      footerSummary.classList.remove('hidden');
+
+      if (state.bag.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center space-y-4">
+            <p class="font-serif text-2xl font-light ink-muted">Your bag is currently empty</p>
+            <button onclick="toggleBag(false); navigate('collection')" class="text-[10px] tracking-atelier uppercase ink-primary border-b border-[var(--ink-primary)] pb-1">
+              Explore the Capsule
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.bag.map((item, idx) => {
+          const piece = CAPSULE.find(p => p.id === item.id);
+          if (!piece) return '';
+          const uploadedThumb = state.uploadedImages[piece.frameKey];
+          const swatchHex = LEATHERS[item.leather] ? LEATHERS[item.leather].hex : '#9E5A34';
+
+          return `
+            <div class="flex gap-4 pb-5 border-b border-warm last:border-b-0">
+              <div class="w-16 h-20 rounded-md overflow-hidden border border-warm flex-shrink-0 flex items-center justify-center surface-secondary">
+                ${uploadedThumb
+                  ? `<img src="${uploadedThumb}" alt="${piece.name}" class="w-full h-full object-cover" />`
+                  : `<span class="w-9 h-12 rounded-xs shadow-xs" style="background-color: ${swatchHex}"></span>`
+                }
+              </div>
+
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="font-serif text-lg font-light ink-primary leading-snug">${piece.name}</h4>
+                    <span class="text-xs ink-primary font-light">$${(piece.price * item.qty).toLocaleString('en-US')}</span>
+                  </div>
+                  <p class="text-[11px] ink-muted font-light mt-0.5">
+                    ${item.leather}${item.monogram ? ` · Monogram: ${escapeHtml(item.monogram)}` : ''}
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between pt-3">
+                  <div class="inline-flex items-center border border-warm rounded-md">
+                    <button onclick="changeBagQty(${idx}, -1)" class="px-2.5 py-0.5 text-xs ink-muted hover:text-[var(--ink-primary)]">−</button>
+                    <span class="px-2 text-xs ink-primary font-light">${item.qty}</span>
+                    <button onclick="changeBagQty(${idx}, 1)" class="px-2.5 py-0.5 text-xs ink-muted hover:text-[var(--ink-primary)]">+</button>
+                  </div>
+                  <button onclick="changeBagQty(${idx}, -${item.qty})" class="text-[10px] tracking-whisper uppercase ink-muted hover:text-[var(--ink-primary)]">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('bag-subtotal').textContent = '$' + subtotal.toLocaleString('en-US') + ' USD';
+      document.getElementById('bag-shipping-cost').textContent = subtotal === 0 ? '$0 USD' : shipping === 0 ? 'Complimentary' : '$' + shipping + ' USD';
+      document.getElementById('bag-total').textContent = '$' + total.toLocaleString('en-US') + ' USD';
+      document.getElementById('bag-checkout-btn').disabled = state.bag.length === 0;
+    }
+
+    function toggleBag(open) {
+      const drawer = document.getElementById('bag-drawer');
+      if (open) {
+        renderBagDrawer();
+        drawer.classList.remove('hidden');
+      } else {
+        state.checkoutMode = false;
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function openCheckoutPreview() {
+      state.checkoutMode = true;
+      renderBagDrawer();
+    }
+
+    function submitOrderPreview(event) {
+      event.preventDefault();
+      state.bag = [];
+      state.checkoutMode = false;
+      document.getElementById('header-bag-count').textContent = '0';
+      document.getElementById('bag-footer-summary').classList.add('hidden');
+
+      document.getElementById('bag-items-container').innerHTML = `
+        <div class="py-14 text-center space-y-4 fade-view">
+          <span class="block text-[10px] tracking-atelier uppercase ink-muted">Preview Complete</span>
+          <h4 class="font-serif text-3xl font-light ink-primary">Warmest Thanks</h4>
+          <p class="text-xs ink-muted font-light leading-relaxed max-w-xs mx-auto">
+            Your <span class="brand-wordmark-live uppercase">${escapeHtml(state.brandName)}</span> piece is envisioned in its unbleached Asunción cotton dust bag with complimentary DHL Express delivery.
+          </p>
+          <div class="pt-3">
+            <button onclick="toggleBag(false)" class="bg-ink text-[10px] tracking-atelier uppercase px-6 py-3 rounded-md">
+              Continue Exploring
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --------------------------------------------------------------------------
+       14. FOUNDER STUDIO BAR CONTROLS (BRAND NAME, PALETTE, EDIT COPY, PREVIEW)
+       -------------------------------------------------------------------------- */
+    function setBrandName(name) {
+      const clean = (name || '').trim() || 'MONTIEL';
+      state.brandName = clean;
+      document.getElementById('studio-custom-brand').value =
+        ['MONTIEL', 'KUARAHY', 'VELAIA', 'CASA YVY'].includes(clean.toUpperCase()) ? '' : clean;
+      syncBrandNameDOM();
+      syncStudioPills();
+      saveStudioSettings();
+    }
+
+    function handleCustomBrandTyping(val) {
+      const clean = val.trim() || 'MONTIEL';
+      state.brandName = clean;
+      syncBrandNameDOM();
+      syncStudioPills();
+      saveStudioSettings();
+    }
+
+    function syncBrandNameDOM() {
+      document.querySelectorAll('.brand-wordmark-live').forEach(el => {
+        el.textContent = state.brandName;
+      });
+      document.title = `${state.brandName.toUpperCase()} — Asunción | Sunlit Concept & Flagship Studio`;
+    }
+
+    function setPalette(paletteKey) {
+      state.palette = paletteKey;
+      document.body.setAttribute('data-palette', paletteKey);
+      syncStudioPills();
+      saveStudioSettings();
+    }
+
+    function toggleEditCopyMode() {
+      state.editCopyMode = !state.editCopyMode;
+      document.body.classList.toggle('edit-copy-active', state.editCopyMode);
+      const btn = document.getElementById('edit-copy-btn');
+      btn.textContent = state.editCopyMode ? 'Edit Copy: On' : 'Edit Copy: Off';
+      if (state.editCopyMode) {
+        btn.classList.add('bg-ink');
+        showToast('Click any underlined headline or note to rewrite it live');
+      } else {
+        btn.classList.remove('bg-ink');
+      }
+      renderApp();
+    }
+
+    function setPurePreview(enabled) {
+      state.purePreview = enabled;
+      if (enabled && state.editCopyMode) {
+        state.editCopyMode = false;
+        document.body.classList.remove('edit-copy-active');
+        const btn = document.getElementById('edit-copy-btn');
+        btn.textContent = 'Edit Copy: Off';
+        btn.classList.remove('bg-ink');
+      }
+      document.body.classList.toggle('pure-preview', enabled);
+
+      const expanded = document.getElementById('studio-bar-expanded');
+      const collapsed = document.getElementById('studio-bar-collapsed');
+      const label = document.getElementById('collapsed-pill-label');
+
+      if (enabled) {
+        expanded.classList.add('hidden');
+        collapsed.classList.remove('hidden');
+        label.textContent = 'Exit Live Preview';
+        renderApp();
+        showToast('Pure storefront preview active');
+      } else {
+        expanded.classList.remove('hidden');
+        collapsed.classList.add('hidden');
+        state.studioCollapsed = false;
+        renderApp();
+      }
+    }
+
+    function collapseStudioBar(minimize) {
+      state.studioCollapsed = minimize;
+      const expanded = document.getElementById('studio-bar-expanded');
+      const collapsed = document.getElementById('studio-bar-collapsed');
+      const label = document.getElementById('collapsed-pill-label');
+
+      if (minimize) {
+        expanded.classList.add('hidden');
+        collapsed.classList.remove('hidden');
+        label.textContent = 'Studio Mode';
+      } else {
+        expanded.classList.remove('hidden');
+        collapsed.classList.add('hidden');
+      }
+    }
+
+    function restoreStudioBar() {
+      if (state.purePreview) {
+        setPurePreview(false);
+      } else {
+        collapseStudioBar(false);
+      }
+    }
+
+    function syncStudioPills() {
+      document.querySelectorAll('.brand-pill').forEach(btn => {
+        const active = btn.getAttribute('data-brand-pill') === state.brandName.toUpperCase();
+        btn.classList.toggle('bg-ink', active);
+      });
+
+      document.querySelectorAll('.palette-pill').forEach(btn => {
+        const active = btn.getAttribute('data-palette-btn') === state.palette;
+        if (active) {
+          btn.style.borderColor = 'var(--ink-primary)';
+          btn.style.backgroundColor = 'var(--bg-secondary)';
+        } else {
+          btn.style.borderColor = 'var(--border-warm)';
+          btn.style.backgroundColor = 'transparent';
+        }
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       15. NAVIGATION, FOOTER & GLOBAL RENDERING
+       -------------------------------------------------------------------------- */
+    function navigate(route, anchorId) {
+      state.route = route;
+      renderApp();
+      if (anchorId) {
+        setTimeout(() => {
+          const target = document.getElementById(anchorId);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu(open) {
+      document.getElementById('mobile-menu').classList.toggle('hidden', !open);
+    }
+
+    function handlePrivateListSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('private-list-email');
+      const msg = document.getElementById('private-list-feedback');
+      input.value = '';
+      msg.textContent = `Welcome to the ${state.brandName} private list.`;
+      msg.classList.remove('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function syncActiveNavLinks() {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === state.route;
+        btn.classList.toggle('ink-primary', active);
+        btn.classList.toggle('border-b', active);
+        btn.classList.toggle('border-[var(--ink-primary)]', active);
+      });
+    }
+
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (state.route === 'home') root.innerHTML = renderHomeView();
+      else if (state.route === 'collection') root.innerHTML = renderCollectionView();
+      else if (state.route === 'story') root.innerHTML = renderStoryView();
+      else if (state.route === 'moodboard') root.innerHTML = renderMoodboardView();
+
+      syncBrandNameDOM();
+      syncActiveNavLinks();
+      syncStudioPills();
+      renderBagDrawer();
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closePieceDrawer();
+        toggleBag(false);
+        toggleMobileMenu(false);
+      }
+    });
+
+    window.onload = function () {
+      loadStudioSettings();
+      document.body.setAttribute('data-palette', state.palette);
+      renderApp();
+    };
+  </script>
+</body>
+</html>
